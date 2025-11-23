@@ -5,6 +5,14 @@ data1 <- read.csv("~/Desktop/CSCI_5523/2024_US_County_Level_Presidential_Results
 data2 <- read.csv("~/Desktop/CSCI_5523/output.csv")
 data3 <- read.csv("~/Desktop/CSCI_5523/testing.csv")
 
+votes2020 <- data2 %>%
+  filter(Year == 2020) %>%
+  select(DEMOCRAT, REPUBLICAN, FIPS)
+
+votes2016 <- data2 %>%
+  filter(Year == 2016) %>%
+  select(DEMOCRAT, REPUBLICAN, FIPS)
+
 data1 <- data1 %>%
   mutate(party = if_else(votes_dem > votes_gop, "Democrat", "Republican")) %>%
   select(county_fips, party) %>%
@@ -55,9 +63,11 @@ flip2024 <- data %>%
   na.omit() %>%
   ungroup()
 
-#num_to_sample <- sum(flip2020$flip == "No") - sum(flip2020$flip == "Yes")
+flip2024 <- flip2024 %>%
+  inner_join(votes2020, by = "FIPS")
 
-#oversample <- flip2020[flip2020$flip == "Yes", ] %>% slice_sample(n = num_to_sample, replace = TRUE)
+flip2020 <- flip2020 %>%
+  inner_join(votes2016, by = "FIPS")
 
 flip2020 <- oversample(as.data.frame(flip2020), ratio = 0.5, method = "SMOTE", classAttr = "flip")
 
