@@ -64,10 +64,12 @@ flip2024 <- data %>%
   ungroup()
 
 flip2024 <- flip2024 %>%
-  inner_join(votes2020, by = "FIPS")
+  inner_join(votes2020, by = "FIPS") %>%
+  drop_na()
 
 flip2020 <- flip2020 %>%
-  inner_join(votes2016, by = "FIPS")
+  inner_join(votes2016, by = "FIPS") %>%
+  drop_na()
 
 flip2020 <- oversample(as.data.frame(flip2020), ratio = 0.5, method = "SMOTE", classAttr = "flip")
 
